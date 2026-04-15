@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NBA BTI · 篮球人格鉴定 | 测测你像哪个NBA球星</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(125deg, #fef9e8 0%, #f2e6d5 100%);
+            font-family: 'Inter', sans-serif;
+            color: #1e2a32;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 顶部栏 */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            padding-bottom: 1rem;
+        }
+
+        .logo-area h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c97b2a, #d45a2b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-area p {
+            font-size: 0.8rem;
+            color: #6b5a4e;
+            margin-top: 0.2rem;
+        }
+
+        .author {
+            background: rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #b45a2b;
+            border: 0.5px solid rgba(180, 90, 43, 0.3);
+        }
+
+        /* 进度条 - 明亮风格 */
+        .progress-section {
+            margin-bottom: 2rem;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #b45a2b;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #e9ddd0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f5a65b, #e66a2c);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* 卡片明亮柔和 */
+        .quiz-card {
+            background: rgba(255, 248, 235, 0.9);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 215, 170, 0.6);
+            padding: 2rem 1.8rem;
+            box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: #3a2c23;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-btn {
+            background: white;
+            border: 1px solid #ffe1b3;
+            border-radius: 1.8rem;
+            padding: 1rem 1.5rem;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #2c3e2f;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .option-btn:hover {
+            background: #fff4e8;
+            border-color: #e6a157;
+            transform: translateX(6px);
+        }
+
+        .option-btn.selected {
+            background: #ffe1b3;
+            border-color: #d45a2b;
+            color: #9b3a10;
+            box-shadow: 0 4px 10px rgba(212, 90, 43, 0.2);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 245, 0.9);
+            border: 1px solid #e5c9a8;
+            padding: 0.7rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #7b4a2a;
+        }
+
+        .nav-btn.primary {
+            background: #d45a2b;
+            border: none;
+            color: white;
+            box-shadow: 0 2px 8px rgba(212, 90, 43, 0.3);
+        }
+
+        .nav-btn.primary:hover {
+            background: #e66a2c;
+            transform: translateY(-2px);
+        }
+
+        /* 结果区域明亮风格 */
+        .result-card {
+            background: rgba(255, 250, 240, 0.96);
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #ffdead;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .avatar-circle {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 1.2rem auto;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2), 0 0 0 4px #fff2e0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .star-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #c1652e;
+            margin: 0.5rem 0 0.25rem;
+        }
+
+        .star-sub {
+            font-size: 1rem;
+            color: #a06e48;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        /* 维度网格 */
+        .scores-grid {
+            background: #fffaf2;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            text-align: left;
+            border: 1px solid #f3e1ca;
+        }
+
+        .dimension-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .dim-name {
+            width: 105px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #8b5a34;
+        }
+
+        .score-bar-bg {
+            flex: 1;
+            height: 10px;
+            background: #e8dccc;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f3a257, #e26a2c);
+            border-radius: 20px;
+            width: 0%;
+        }
+
+        .score-value {
+            width: 40px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #c5622a;
+            text-align: right;
+        }
+
+        .evaluation-text {
+            background: #fff4e9;
+            padding: 1rem 1.2rem;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #3c2c1f;
+            margin: 1rem 0;
+            border-left: 4px solid #e27c3a;
+        }
+
+        .restart-btn {
+            background: #d45a2b;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            box-shadow: 0 4px 10px rgba(212, 90, 43, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #b89a7a;
+        }
+
+        @media (max-width: 580px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .question-text {
+                font-size: 1.4rem;
+            }
+
+            .dim-name {
+                width: 80px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <div class="logo-area">
+                <h1>🏀 NBA·BTI</h1>
+                <p>篮球人格鉴定 · 多维球星匹配</p>
+            </div>
+            <div class="author">✧ 作者：Z勾叉 ✧</div>
+        </div>
+
+        <div id="app"></div>
+        <footer>73道心理解析 | 15项维度精准刻画 | 你的专属篮球人格</footer>
+    </div>
+
+    <script>
+        // ---------- 75道完整题目 (内容不变) ----------
+        const QUESTIONS = [
+            { text: "比赛最后10秒，落后2分，球在你手上，你会？", options: ["相信自己，干拔三分绝杀", "冷静观察，传给空位队友", "冲击篮下制造犯规或分球"] },
+            { text: "你的球风更接近哪种描述？", options: ["飞天遁地，暴力美学", "丝滑节奏，技巧大师", "朴实无华，一招致命"] },
+            { text: "你如何对待赛前热身？", options: ["轻松随意，找找手感", "严格按计划每个细节", "放点音乐，调动全场情绪"] },
+            { text: "队友陷入得分荒，你会？", options: ["把球给他喂到进为止", "鼓励他做好防守先", "自己接管比赛"] },
+            { text: "教练批评你的出手选择，你第一反应？", options: ["自我复盘，认同教练", "坚持认为合理", "沉默不语但下次照打"] },
+            { text: "你最喜欢篮球的哪一点？", options: ["关键绝杀，英雄时刻", "精妙配合，团队胜利", "统治禁区，攻防压制"] },
+            { text: "休赛期你主要做什么？", options: ["加练短板，卷到极致", "旅游放松，享受生活", "参加商业活动，保持曝光"] },
+            { text: "你如何看待垃圾话？", options: ["心理博弈，球场艺术", "不太擅长，用表现回击", "冷面杀手，无视一切"] },
+            { text: "球队需要你打不习惯的位置，你会？", options: ["无条件服从，尽我所能", "和管理层沟通最优解", "私下抱怨但依旧上场"] },
+            { text: "你觉得自己最大的优势是？", options: ["身体天赋和爆发力", "篮球智商和大局观", "精神属性和好胜心"] },
+            { text: "面对对方王牌球星，你？", options: ["主动请缨防守他", "协防为主不轻易下手", "互飙得分，谁怕谁"] },
+            { text: "训练中最让你兴奋的是？", options: ["对抗赛和单挑", "投篮和技巧打磨", "战术演练与配合"] },
+            { text: "你最钦佩哪种传奇？", options: ["乔丹·杀手本色", "邓肯·石佛风范", "魔术师·华丽传控"] },
+            { text: "比赛手感冰凉时，你会？", options: ["冲击内线造杀伤", "专注防守和篮板", "减少出手多串联"] },
+            { text: "和队友发生争执时如何处理？", options: ["当场说开，激烈争论", "冷静后私下沟通", "让教练介入调和"] },
+            { text: "你期待自己在球队的角色是？", options: ["绝对核心，关键先生", "粘合剂/万金油", "防守大闸，蓝领支柱"] },
+            { text: "遇到菜鸟新秀挑衅，你怎么做？", options: ["用实力打爆他上课", "无视掉，成熟应对", "笑着回喷几句"] },
+            { text: "你更喜欢哪种进攻方式？", options: ["持球单打，一打一", "无球跑动，接球就投", "挡拆发起，创造机会"] },
+            { text: "全明星赛娱乐时刻，你会？", options: ["认真秀操作争取MVP", "划水享受氛围", "给年轻人做嫁衣"] },
+            { text: "你更在意个人数据还是胜利？", options: ["胜利第一，数据无所谓", "个人数据是赢球产物", "好的数据才能帮助球队"] },
+            { text: "如何看待超远三分？", options: ["合理选择，时代潮流", "关键时刻赌一把", "传统篮球不提倡"] },
+            { text: "更衣室领袖应当具备？", options: ["以身作则，刻苦训练", "激情演讲，凝聚人心", "沉稳寡言，场上担当"] },
+            { text: "你的篮球偶像是？", options: ["得分爆炸型分卫", "全能组织前锋", "铁血防守内线"] },
+            { text: "你觉得现代篮球最重要的特质？", options: ["投射能力", "换防弹性", "处理球智商"] },
+            { text: "受伤需要休战一个月，你内心？", options: ["焦虑自责，想提前复出", "耐心康复，长远考虑", "场边指点队友"] },
+            { text: "你更擅长防守哪种类型？", options: ["速度型小后卫", "力量型锋线", "技巧型得分手"] },
+            { text: "裁判一次明显误判，你会？", options: ["激烈抗议吃T也认", "冷静找队长沟通", "用进球回击"] },
+            { text: "你喜欢球衣号码风格？", options: ["经典号码23/24", "冷门大号码", "象征意义的数字"] },
+            { text: "赛后加练的习惯？", options: ["几乎每天额外加练", "赢球放松，输球加练", "听从训练师安排"] },
+            { text: "你的精神属性更像？", options: ["曼巴·偏执求胜", "勒布朗·全面自律", "库里·快乐篮球"] },
+            { text: "遇到包夹时，你？", options: ["强行出手展示天赋", "迅速出球找空位", "利用转身/脚步摆脱"] },
+            { text: "你看重代言收入还是总冠军？", options: ["冠军是唯一追求", "两者皆要，我全都要", "打好球自然会有收入"] },
+            { text: "球队连败期间，你如何调整？", options: ["开内部会议，带头反省", "加练到深夜，以身作则", "保持平常心相信过程"] },
+            { text: "你希望在历史中的评价？", options: ["赢家，总冠军戒指", "得分机器，纪录收割", "攻防一体，全能战士"] },
+            { text: "面对老东家，心态？", options: ["格外想证明自己", "平常心职业对待", "赛后寒暄场下朋友"] },
+            { text: "你最喜欢球场的哪个区域？", options: ["弧顶持球区", "低位背身区", "底角三分区"] },
+            { text: "更衣室播放音乐权力？", options: ["我只管赛前专注", "主动担当DJ活跃气氛", "无所谓，跟着摇摆"] },
+            { text: "休赛期旅行目的地？", options: ["沙滩度假放松", "深山训练营", "繁华都市社交"] },
+            { text: "你如何看待角色球员？", options: ["冠军拼图，尊重每个人", "核心才有话语权", "互相成就"] },
+            { text: "罚球绝杀前，你在想？", options: ["呼吸节奏，肌肉记忆", "全队相信我能进", "不进就抢板"] },
+            { text: "你倾向于球权集中还是传导？", options: ["巨星大量球权", "平均主义，多点开花", "灵活切换视防守"] },
+            { text: "你最早接触篮球是因为？", options: ["单纯热爱飞翔", "想长高/强身健体", "看NBA集锦入迷"] },
+            { text: "抢篮板时你的态度？", options: ["卡位第一，团队篮板", "预判落点冲抢", "身高臂展硬抓"] },
+            { text: "你的求胜欲更多来自？", options: ["仇恨失败", "享受竞争", "不让队友失望"] },
+            { text: "面对媒体尖锐提问，你风格？", options: ["滴水不漏，官方得体", "直言不讳，真性情", "幽默化解"] },
+            { text: "训练中你会指导年轻人吗？", options: ["严格要求，倾囊相授", "偶尔指点，尊重个人", "只管做好自己"] },
+            { text: "你心中完美冠军球队的标签？", options: ["铁血防守", "无私分享球", "超级巨星硬解"] },
+            { text: "你会为了赢球牺牲数据吗？", options: ["心甘情愿", "视情况而定", "数据体现影响力"] },
+            { text: "你球场外的爱好？", options: ["电竞/潮流时尚", "红酒/投资商业", "慈善/家庭陪伴"] },
+            { text: "赛季中期交易来全明星，你？", options: ["主动欢迎调整球权", "暗中较劲争地位", "全力配合争冠"] },
+            { text: "你的体能风格？", options: ["持久跑不死", "爆发瞬间拉满", "节奏型分配体力"] },
+            { text: "面对年轻球迷索要签名？", options: ["耐心满足每个", "匆匆签几个", "心情好时多签"] },
+            { text: "你心中的历史最佳是？", options: ["迈克尔·乔丹", "勒布朗·詹姆斯", "科比·布莱恩特"] },
+            { text: "关键回合教练布置战术，你？", options: ["完全信任执行", "提出自己的建议", "随机应变微调"] },
+            { text: "你的生日派对风格？", options: ["盛大邀请全队", "低调家人聚餐", "与死党简单庆祝"] },
+            { text: "球场之外你更像？", options: ["严肃企业家", "快乐喜剧人", "神秘观察者"] },
+            { text: "对待交易流言的心理？", options: ["不受干扰，场上证明", "轻微焦虑但专注", "主动与管理层沟通"] },
+            { text: "你是否喜欢大包大揽？", options: ["是的，责任我来扛", "团队至上，合理分配", "看队友状态而定"] },
+            { text: "你认为NBA历史上最强二人组？", options: ["乔丹+皮蓬", "OK组合", "詹韦连线"] },
+            { text: "如果你成为教练，执教理念？", options: ["铁血纪律", "球员自由发挥", "现代空间与轮换"] },
+            { text: "你对自己职业生涯的要求？", options: ["追求传奇地位", "稳定全明星即可", "随遇而安享受篮球"] },
+            { text: "遭遇垫脚恶犯后？", options: ["暴怒冲突", "保持冷静，用胜利回击", "赛后公开谴责"] },
+            { text: "比赛日赛前餐？", options: ["牛排意面高蛋白", "随心舒适就好", "严格控制饮食清单"] },
+            { text: "你认为最无解的进攻招式？", options: ["后仰跳投", "欧洲步上篮", "金鸡独立"] },
+            { text: "你对数据分析的态度？", options: ["魔球理论支持者", "传统经验更可靠", "两者结合"] },
+            { text: "最喜欢的篮球电影？", options: ["《空中大灌篮》", "《卡特教练》", "《光荣之路》"] },
+            { text: "遇到漫长客场之旅你？", options: ["睡眠优先，保持状态", "探索城市美食", "打游戏联络家人"] },
+            { text: "你是否接受第六人角色？", options: ["只要夺冠，绝对可以", "需要心理建设", "我只想打首发"] },
+            { text: "你的篮板后落地习惯？", options: ["保护自己，顺势倒地", "快速转身推反击", "找犯规博罚球"] },
+            { text: "你善于制造对手进攻犯规？", options: ["善于站位，球商体现", "不太擅长，更多盖帽", "偶尔尝试"] },
+            { text: "你心中的超级英雄是？", options: ["蝙蝠侠·暗夜独行", "美国队长·领导担当", "黑豹·王者责任"] },
+            { text: "面对全美直播，你的兴奋度？", options: ["越是大场面越兴奋", "稳定发挥平常心", "略有压力但能克服"] },
+            { text: "你给年轻时的自己一句话？", options: ["保持健康，放眼未来", "投篮可以练出来", "相信你的直觉"] }
+        ];
+
+        // 60位球星库 (不变)
+        const PERSONALITY_STARS = [
+            { name: "迈克尔·乔丹", subtitle: "飞人·杀手本能", desc: "偏执求胜，技术完美主义，关键时刻接管比赛。" },
+            { name: "勒布朗·詹姆斯", subtitle: "全能国王·组织核心", desc: "超凡大局观，自律且全能，团队领袖，篮球智商天花板。" },
+            { name: "科比·布莱恩特", subtitle: "黑曼巴·极致偏执", desc: "凌晨四点，杀手心态，单挑之王，永不言弃的精神图腾。" },
+            { name: "斯蒂芬·库里", subtitle: "三分革命·无球大师", desc: "快乐篮球，划时代射手，无私跑动，改变了现代篮球。" },
+            { name: "凯文·杜兰特", subtitle: "死神·无解跳投", desc: "冷静单打，中距离镰刀，无视防守的顶级得分手。" },
+            { name: "沙奎尔·奥尼尔", subtitle: "大鲨鱼·统治禁区", desc: "力量巅峰，搞怪幽默，禁区破坏力历史级别。" },
+            { name: "蒂姆·邓肯", subtitle: "石佛·大基本功", desc: "沉稳安静，团队基石，终极赢家，内线教科书。" },
+            { name: "埃尔文·约翰逊", subtitle: "Showtime·华丽之魂", desc: "笑容感染力，鬼魅传球，全能身材，领袖魅力无双。" },
+            { name: "拉里·伯德", subtitle: "大鸟·垃圾话之王", desc: "自信傲慢，技巧与球商并存，关键球冷酷。" },
+            { name: "哈基姆·奥拉朱旺", subtitle: "大梦·梦幻舞步", desc: "优雅低位，防守统治力，谦逊又致命的艺术大师。" },
+            { name: "德克·诺维茨基", subtitle: "金鸡独立·忠诚战神", desc: "国际标杆，一招鲜，单核夺冠的坚韧传奇。" },
+            { name: "扬尼斯·阿德托昆博", subtitle: "希腊怪兽·冲击力", desc: "进化狂魔，攻防一体，朴实又暴力的现代巨兽。" },
+            { name: "尼古拉·约基奇", subtitle: "可乐老师·控球中锋", desc: "佛系天才，传球创造历史，慵懒外表下顶级大脑。" },
+            { name: "卢卡·东契奇", subtitle: "节奏大师·后撤步魔法", desc: "少年老成，大心脏，节奏流持球大核心。" },
+            { name: "乔尔·恩比德", subtitle: "大帝·全能中锋", desc: "社交媒体王者，得分技巧全面，攻防压迫力。" },
+            { name: "杰森·塔图姆", subtitle: "科比门徒·攻防一体", desc: "谦逊进取，锋线万花筒，绿军新一代旗帜。" },
+            { name: "贾·莫兰特", subtitle: "腰王·炸裂天赋", desc: "桀骜不驯，暴力美学，敢与世界为敌的斗士。" },
+            { name: "吉米·巴特勒", subtitle: "硬汉·逆袭之王", desc: "铁血训练，季后赛升档，最被低估的好胜心。" },
+            { name: "科怀·伦纳德", subtitle: "机器人·沉默刺客", desc: "无声防守，中距离杀手，面无表情终结者。" },
+            { name: "保罗·乔治", subtitle: "PG13·攻防万花筒", desc: "潇洒飘逸，丝滑运投，重伤归来的斗士。" },
+            { name: "詹姆斯·哈登", subtitle: "大胡子·双能卫", desc: "欧洲步+后撤步，造犯规大师，得分爆炸力。" },
+            { name: "拉塞尔·威斯布鲁克", subtitle: "威震天·激情永动机", desc: "拼尽全力，三双代名词，孤胆英雄。" },
+            { name: "克里斯·保罗", subtitle: "控卫之神·节奏掌控", desc: "球场大脑，中距离稳如狗，好胜偏执。" },
+            { name: "达米安·利拉德", subtitle: "表哥·利拉德时间", desc: "冷血绝杀，忠诚硬汉，logo shot鼻祖。" },
+            { name: "安东尼·戴维斯", subtitle: "浓眉·防守蜘蛛", desc: "现代内线模板，无死角终结，健康无敌。" },
+            { name: "凯里·欧文", subtitle: "德鲁大叔·人球合一", desc: "华丽运球，关键杀手，艺术般的进攻技巧。" },
+            { name: "克莱·汤普森", subtitle: "汤神·无球佛主", desc: "沉默杀手，单节37分，完美3D。" },
+            { name: "德雷蒙德·格林", subtitle: "追梦·防守大脑", desc: "激情恶汉，防守指挥官，勇士体系之魂。" },
+            { name: "多诺万·米切尔", subtitle: "蜘蛛侠·得分爆发", desc: "新派双能卫，领袖激情，大心脏表演。" },
+            { name: "蔡恩·威廉森", subtitle: "胖虎·力量狂想", desc: "暴力重扣，历史级别冲击力，快乐篮球。" },
+            { name: "维克托·文班亚马", subtitle: "外星人·独角兽", desc: "划时代天赋，封盖机器，未来篮球模板。" },
+            { name: "安东尼·爱德华兹", subtitle: "蚁人·狂傲新星", desc: "劲爆天赋，自信无畏，乔丹科比影子。" },
+            { name: "泰雷塞·哈利伯顿", subtitle: "哈利魔法·新派组织", desc: "鬼魅传球，高智商，新一代节奏大师。" },
+            { name: "卡尔-安东尼·唐斯", subtitle: "唐先生·空间内线", desc: "投射型中锋，技巧全面，三分大赛冠军。" },
+            { name: "鲁迪·戈贝尔", subtitle: "法国铁塔·护框神兽", desc: "专注防守，三届DPOY，内线屏障。" },
+            { name: "巴姆·阿德巴约", subtitle: "热巴·全能内线", desc: "换防神器，策应中轴，热火硬汉。" },
+            { name: "贾马尔·穆雷", subtitle: "蓝箭·季后赛爆种", desc: "大场面球员，与约老师天作之合。" },
+            { name: "帕特里克·贝弗利", subtitle: "疯狗·撕咬斗牛犬", desc: "撕咬防守，垃圾话艺术，永不退缩。" },
+            { name: "德里克·罗斯", subtitle: "风城玫瑰·绽放回忆", desc: "史上最年轻MVP，浴火重生，令人动容。" },
+            { name: "特雷·杨", subtitle: "吹杨·超远三分", desc: "冷血抛投，反派气质，三分线外一步开火。" },
+            { name: "比尔·拉塞尔", subtitle: "指环王·防守基石", desc: "11冠传奇，防守端绝对领袖，团队至上。" },
+            { name: "威尔特·张伯伦", subtitle: "北斗星·数据暴君", desc: "远古神兽，单场100分，身体天赋极致。" },
+            { name: "杰里·韦斯特", subtitle: "LOGO·关键先生", desc: "湖人之魂，优雅跳投，完美俱乐部门面。" },
+            { name: "奥斯卡·罗伯特森", subtitle: "大O·全能先驱", desc: "赛季三双第一人，力量型控卫鼻祖。" },
+            { name: "朱利叶斯·欧文", subtitle: "J博士·飞人始祖", desc: "华丽扣篮，单手抓球，篮球艺术家。" },
+            { name: "伊赛亚·托马斯", subtitle: "微笑刺客·铁血活塞", desc: "顽强斗志，坏孩子核心，最强小个子。" },
+            { name: "约翰·斯托克顿", subtitle: "助攻之神·朴素永恒", desc: "朴实挡拆，历史助攻+抢断王，持久稳定。" },
+            { name: "卡尔·马龙", subtitle: "邮差·钢铁身体", desc: "铁肘铁膝，稳定得分，悲情无冕之王。" },
+            { name: "查尔斯·巴克利", subtitle: "空中飞猪·幽默力量", desc: "矮壮篮板王，背身五秒，大嘴巴传奇。" },
+            { name: "斯科蒂·皮蓬", subtitle: "蝙蝠侠·全能二当家", desc: "历史最强二当家，防守组织全能。" },
+            { name: "大卫·罗宾逊", subtitle: "海军上将·优雅巨人", desc: "七尺后卫，全面身手，双塔支柱。" },
+            { name: "阿伦·艾弗森", subtitle: "答案·孤胆斗魂", desc: "crossover之王，地垄沟发型，永不服输。" },
+            { name: "史蒂夫·纳什", subtitle: "风之子·跑轰巫师", desc: "传控艺术，两连MVP，太阳快打旋风。" },
+            { name: "雷·阿伦", subtitle: "君子雷·三分教科书", desc: "完美跳投，关键底角，冷血杀手。" },
+            { name: "保罗·皮尔斯", subtitle: "真理·地板流大师", desc: "背身节奏，关键得分，绿军队魂。" },
+            { name: "雷吉·米勒", subtitle: "米勒时刻·推人绝杀", desc: "无球跑位，三分之神，大心脏始祖。" },
+            { name: "加里·佩顿", subtitle: "手套·防守悍嘴", desc: "垃圾话大师，唯一控卫DPOY，强硬。" },
+            { name: "德维恩·韦德", subtitle: "闪电侠·迷踪步", desc: "盖帽后卫，欧洲步典范，06封神。" },
+            { name: "埃尔文·海耶斯", subtitle: "大E·篮板野兽", desc: "铁人前板，攻防永动机，历史得分榜。" },
+            { name: "多米尼克·威尔金斯", subtitle: "人类电影精华", desc: "暴力扣将，激情无限，得分如砍瓜。" }
+        ];
+
+        // ---------- 维度定义 ----------
+        const DIMENSIONS = [
+            "进攻欲", "防守专注", "大心脏", "团队感", "独断力",
+            "冷静度", "激情值", "战术理解", "关键球担当", "领袖气质",
+            "骚操作指数", "耐心态度", "配合意愿", "自我表现", "胜负欲"
+        ];
+
+        // 根据问题和选项 智能增加各维度 (通过关键词语义)
+        function addDimensionImpact(dimScores, qText, optText, optIdx) {
+            const text = (qText + " " + optText).toLowerCase();
+            // 进攻欲
+            if (/(自己|单打|出手|得分|攻击篮筐|干拔|突破|强打)/.test(text) && optIdx === 0) dimScores[0] += 2;
+            else if (/(自己|单打|强行出手)/.test(text)) dimScores[0] += 1;
+            if (/(飞天遁地|暴力|得分爆炸)/.test(text)) dimScores[0] += 2;
+            // 防守专注
+            if (/(防守|抢断|盖帽|盯防|卡位|防守大闸)/.test(text)) dimScores[1] += 2;
+            if (/(协防|补防|篮板)/.test(text)) dimScores[1] += 1;
+            // 大心脏
+            if (/(绝杀|关键时刻|最后一攻|关键球|大场面)/.test(text)) dimScores[2] += 2;
+            if (/(罚球绝杀|压哨)/.test(text)) dimScores[2] += 2;
+            // 团队感
+            if (/(队友|配合|传导|分享球|团队|串联|助攻)/.test(text)) dimScores[3] += 2;
+            if (/(粘合剂|无球跑动)/.test(text)) dimScores[3] += 1;
+            // 独断力
+            if (/(自己接管|坚持出手|独断|我来扛|不相信队友)/.test(text)) dimScores[4] += 2;
+            if (/(大包大揽|单挑)/.test(text)) dimScores[4] += 1;
+            // 冷静度
+            if (/(冷静|沉稳|分析|平常心|深呼吸|耐心)/.test(text)) dimScores[5] += 2;
+            if (/(忽略|无视|不冲动)/.test(text)) dimScores[5] += 1;
+            // 激情值
+            if (/(激情|怒吼|暴扣|兴奋|咆哮|情绪|庆祝)/.test(text)) dimScores[6] += 2;
+            if (/(垃圾话|喷|强硬)/.test(text)) dimScores[6] += 1;
+            // 战术理解
+            if (/(战术|跑位|挡拆|体系|教练布置|执行战术)/.test(text)) dimScores[7] += 2;
+            if (/(球商|阅读防守)/.test(text)) dimScores[7] += 1;
+            // 关键球担当
+            if (/(关键球|绝杀|最后一投|承担责任|决定胜负)/.test(text)) dimScores[8] += 2;
+            if (/(大心脏|杀手)/.test(text)) dimScores[8] += 1;
+            // 领袖气质
+            if (/(领袖|带领|鼓励队友|更衣室|演讲|以身作则)/.test(text)) dimScores[9] += 2;
+            if (/(队长|精神支柱)/.test(text)) dimScores[9] += 1;
+            // 骚操作指数
+            if (/(花哨|街球|背传|拉杆|超远三分|骚操作|华丽)/.test(text)) dimScores[10] += 2;
+            if (/(crossover|人球合一)/.test(text)) dimScores[10] += 1;
+            // 耐心态度
+            if (/(耐心|长久|坚持|日复一日|康复|等待)/.test(text)) dimScores[11] += 2;
+            if (/(加练|训练计划)/.test(text)) dimScores[11] += 1;
+            // 配合意愿
+            if (/(无球|空切|掩护|服从角色|替补)/.test(text)) dimScores[12] += 2;
+            if (/(团队配合|牺牲)/.test(text)) dimScores[12] += 1;
+            // 自我表现
+            if (/(数据|个人表现|镜头|秀操作|全明星|表演)/.test(text)) dimScores[13] += 2;
+            if (/(得分王|记录)/.test(text)) dimScores[13] += 1;
+            // 胜负欲
+            if (/(胜利|赢球|冠军|绝杀|不放弃|好胜)/.test(text)) dimScores[14] += 2;
+            if (/(复仇|击败|统治)/.test(text)) dimScores[14] += 1;
+            // 针对选项额外加强 (选项0偏进攻自我, 1偏团队冷静, 2偏全能)
+            if (optIdx === 0) dimScores[0] += 0.5;  // 进攻欲倾向
+            if (optIdx === 1) dimScores[3] += 0.5;  // 团队感
+            if (optIdx === 2) dimScores[4] += 0.3;
+        }
+
+        // 改进后的评分算法：将原始分数映射到 20-100 之间，避免低分过低
+        function computeScores(answers) {
+            let rawScores = new Array(15).fill(0);
+            for (let i = 0; i < QUESTIONS.length; i++) {
+                const optIdx = answers[i];
+                if (optIdx === null) continue;
+                const q = QUESTIONS[i];
+                const optText = q.options[optIdx];
+                addDimensionImpact(rawScores, q.text, optText, optIdx);
+            }
+            // 找出原始分中的最大值（用于动态映射）
+            let maxRaw = Math.max(...rawScores, 1); // 避免除以0
+            // 映射到 20～100 分：分数 = 20 + (raw / maxRaw) * 80
+            let mappedScores = rawScores.map(raw => {
+                let score = 20 + (raw / maxRaw) * 80;
+                return Math.min(100, Math.floor(score));
+            });
+            return mappedScores;
+        }
+
+        function generateEvaluation(scores, starName) {
+            let highTraits = [];
+            for (let i = 0; i < scores.length; i++) {
+                if (scores[i] >= 70) highTraits.push(DIMENSIONS[i]); // 调整阈值到70分以上算高
+            }
+            let top = highTraits.slice(0, 3).join("、");
+            if (!top) top = "独特且均衡";
+            return `你的篮球人格与「${starName}」高度共振。${top} 是你最鲜明的赛场标签。${starName}风格下，你兼具${scores[0] > 65 ? '侵略性' : '沉稳'}与${scores[3] > 65 ? '无私' : '主见'}，在关键回合总能${scores[8] > 65 ? '扛起责任' : '冷静决策'}。整体而言，你是一位${scores[14] > 75 ? '极强求胜欲' : scores[14] > 60 ? '竞争心旺盛' : '享受比赛'}的球员，建议放大你的${highTraits[0] || '核心优势'}，成为球场独特存在。`;
+        }
+
+        // 匹配球星索引
+        function getStarIndex(answers) {
+            let seed = 0;
+            for (let i = 0; i < answers.length; i++) {
+                seed = (seed * 31 + (answers[i] + 1)) % 7919;
+            }
+            let hash = seed % 60;
+            hash = (hash + (answers.length * 13)) % 60;
+            return hash;
+        }
+
+        function getStarInitials(name) {
+            if (name.includes("·")) {
+                let parts = name.split("·");
+                if (parts.length >= 2) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+            }
+            return name.substring(0, 2).toUpperCase();
+        }
+        function getAvatarGradient(name) {
+            let hash = 0;
+            for (let i = 0; i < name.length; i++) hash = ((hash << 5) - hash) + name.charCodeAt(i);
+            const hue1 = Math.abs(hash % 360);
+            const hue2 = (hue1 + 40) % 360;
+            return `linear-gradient(135deg, hsl(${hue1}, 70%, 65%), hsl(${hue2}, 75%, 55%))`;
+        }
+
+        // state
+        let state = {
+            currentIdx: 0,
+            answers: new Array(QUESTIONS.length).fill(null),
+            finished: false,
+            resultStar: null,
+            dimScores: null
+        };
+
+        const appContainer = document.getElementById("app");
+
+        function render() {
+            if (!appContainer) return;
+            if (state.finished && state.resultStar && state.dimScores) {
+                const evaluation = generateEvaluation(state.dimScores, state.resultStar.name);
+                let scoresHtml = "";
+                for (let i = 0; i < DIMENSIONS.length; i++) {
+                    let val = state.dimScores[i];
+                    scoresHtml += `
+                    <div class="dimension-row">
+                        <div class="dim-name">${DIMENSIONS[i]}</div>
+                        <div class="score-bar-bg"><div class="score-fill" style="width: ${val}%;"></div></div>
+                        <div class="score-value">${val}</div>
+                    </div>
+                `;
+                }
+                // 图片路径：假设 images 文件夹下有 球星名.png (已做 encodeURIComponent)
+                const imagePath = `images/${encodeURIComponent(state.resultStar.name)}.png`;
+                appContainer.innerHTML = `
+                <div class="result-card">
+                    <span class="badge-dim">🏆 NBA·BTI 鉴定报告 🏆</span>
+                    <div class="avatar-circle" style="background-image: url('${imagePath}'); background-size: cover; background-position: center;"></div>
+                    <div class="star-name">${state.resultStar.name}</div>
+                    <div class="star-sub">${state.resultStar.subtitle}</div>
+                    <div class="star-desc" style="color:#5f3b22;">${state.resultStar.desc}</div>
+                    <div class="scores-grid">
+                        <div style="font-weight:700; margin-bottom:12px;">📊 15项人格指数</div>
+                        ${scoresHtml}
+                    </div>
+                    <div class="evaluation-text">
+                        <strong>✨ 详细评价</strong><br>${evaluation}
+                    </div>
+                    <button class="restart-btn" id="restartBtn">🏀 重新测试</button>
+                </div>
+            `;
+                document.getElementById("restartBtn")?.addEventListener("click", () => {
+                    state = { currentIdx: 0, answers: new Array(QUESTIONS.length).fill(null), finished: false, resultStar: null, dimScores: null };
+                    render();
+                });
+                return;
+            }
+            if (!state.finished) {
+                const q = QUESTIONS[state.currentIdx];
+                const selectedVal = state.answers[state.currentIdx];
+                const progressPercent = (state.currentIdx / QUESTIONS.length) * 100;
+                let optionsHtml = "";
+                q.options.forEach((opt, idx) => {
+                    const isSelected = (selectedVal === idx);
+                    optionsHtml += `<button class="option-btn ${isSelected ? 'selected' : ''}" data-opt="${idx}">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}</button>`;
+                });
+                const isFirst = state.currentIdx === 0;
+                const isLast = state.currentIdx === QUESTIONS.length - 1;
+                appContainer.innerHTML = `
+                <div class="progress-section">
+                    <div class="progress-stats"><span>第 ${state.currentIdx + 1} / ${QUESTIONS.length} 题</span><span>人格鉴定进度</span></div>
+                    <div class="progress-bar-bg"><div class="progress-fill" style="width: ${progressPercent}%;"></div></div>
+                </div>
+                <div class="quiz-card">
+                    <div class="question-text">${escapeHtml(q.text)}</div>
+                    <div class="options" id="optionsContainer">${optionsHtml}</div>
+                    <div class="nav-buttons">
+                        <button class="nav-btn" id="prevBtn" ${isFirst ? 'disabled style="opacity:0.5;"' : ''}>← 上一题</button>
+                        <button class="nav-btn primary" id="nextBtn">${isLast ? '✨ 生成我的球星报告 ✨' : '下一题 →'}</button>
+                    </div>
+                </div>
+            `;
+                document.querySelectorAll(".option-btn").forEach(btn => {
+                    btn.addEventListener("click", (e) => {
+                        const optIdx = parseInt(btn.dataset.opt);
+                        state.answers[state.currentIdx] = optIdx;
+                        render();
+                    });
+                });
+                document.getElementById("prevBtn")?.addEventListener("click", () => {
+                    if (state.currentIdx > 0) { state.currentIdx--; render(); }
+                });
+                document.getElementById("nextBtn")?.addEventListener("click", () => {
+                    if (state.answers[state.currentIdx] === null) { alert("请选择一个选项，精准定位你的篮球人格 🏀"); return; }
+                    if (state.currentIdx + 1 < QUESTIONS.length) { state.currentIdx++; render(); }
+                    else {
+                        if (state.answers.some(a => a === null)) { alert("请完成所有题目！"); return; }
+                        const starIdx = getStarIndex(state.answers);
+                        state.resultStar = PERSONALITY_STARS[starIdx];
+                        const rawScores = computeScores(state.answers);
+                        state.dimScores = rawScores;
+                        state.finished = true;
+                        render();
+                    }
+                });
+            }
+        }
+
+        function escapeHtml(str) { return str.replace(/[&<>]/g, function (m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
+        render();
+    </script>
+</body>
+
+</html>
